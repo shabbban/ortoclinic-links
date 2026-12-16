@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>ОртоКлиник — Контакты и запись | Махачкала</title>
-  <meta name="description" content="Быстрая запись и контакты медицинского центра «ОртоКлиник» в Махачкале: телефон, WhatsApp, Telegram, Instagram, пластика лица и тела, диагностика и адрес.">
-  <meta property="og:title" content="ОртоКлиник — Контакты и ссылки | Махачкала">
-  <meta property="og:description" content="Позвонить или написать в WhatsApp, отделение пластики лица и тела, результаты работ, диагностика и адрес клиники.">
+  <title>ОртоКлиник — Медицинский центр, Махачкала</title>
+  <meta name="description" content="Многопрофильный медицинский центр «ОртоКлиник» в Махачкале: регистратура, пластика лица и тела, диагностика, адрес и график работы.">
+  <meta name="theme-color" content="#EDF5F7">
+
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ortoclinic-05.ru/links/">
-  <meta property="og:image" content="https://ortoclinic-05.ru/assets/img/facade.webp">
+  <meta property="og:title" content="ОртоКлиник — Медицинский центр, Махачкала">
+  <meta property="og:description" content="Быстрая связь с клиникой и отделением пластики, диагностика, результаты и маршрут до ул. Абдуллы Алиева, 3.">
   <meta property="og:locale" content="ru_RU">
-  <meta name="theme-color" content="#505591">
+  <meta property="og:image" content="../assets/img/facade.webp">
+
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,385 +21,465 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Clean Header: Full-Width Unobstructed Facade + Logo Directly on White -->
-    <header class="site-header">
-      <div class="facade-wrap">
-        <img class="facade-img" src="../assets/img/facade.webp" alt="Фасад медицинского центра ОртоКлиник в Махачкале" width="930" height="695">
-      </div>
-
-      <div class="hero-intro">
-        <div class="hero-brand-bar">
-          <a class="hero-logo-link" href="https://ortoclinic-05.ru/" target="_blank" rel="noopener noreferrer" aria-label="ОртоКлиник — перейти на сайт ortoclinic-05.ru">
-            <img class="hero-logo-img" src="../assets/img/logo.webp" alt="ОртоКлиник" width="640" height="321">
-          </a>
-
-          <div class="status-pill" id="clinic-status" aria-live="polite">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span id="clinic-status-text">Открыто до 18:00</span>
-          </div>
-        </div>
-
-        <h1 class="hero-title">ОртоКлиник</h1>
-        <p class="hero-subtitle">Многопрофильный медицинский центр, Махачкала</p>
+    <header class="app-topbar">
+      <a class="brand-link" href="https://ortoclinic-05.ru/" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт ОртоКлиник">
+        <img class="brand-logo" src="../assets/img/logo.webp" alt="ОртоКлиник" width="640" height="321">
+      </a>
+      <div class="status-pill" id="clinic-status" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">Пн–Пт 08:00–18:00</span>
       </div>
     </header>
 
-    <main class="main-content">
-      <!-- Primary Clinic Contacts -->
-      <section class="top-contacts-section" aria-label="Быстрая связь с клиникой">
-        <div class="cta-grid" id="primary-actions">
-          <a class="btn btn--indigo btn--stack" href="tel:+79882916636" aria-label="Позвонить в клинику +7 (988) 291-66-36">
-            <span class="btn-top-row">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-              </svg>
-              <span>Позвонить</span>
-            </span>
-            <span class="btn-sub">+7 (988) 291-66-36</span>
-          </a>
+    <main>
+      <div style="display: flex; flex-direction: column; gap: 26px;">
+        <!-- =========================================================
+             SECTION 1: ГЛАВНАЯ (Hero + Quick Channels)
+             ========================================================= -->
+        <section class="band" id="home" aria-labelledby="hero-heading">
+          <div class="home-bento">
+            <article class="hero-card">
+              <button class="hero-facade-btn" type="button" id="facade-zoom-btn" aria-label="Открыть фото фасада клиники крупнее">
+                <img class="hero-facade-img" src="../assets/img/facade.webp" alt="Фасад медицинского центра ОртоКлиник, ул. Абдуллы Алиева, 3" width="930" height="695">
+                <span class="hero-facade-badge">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/>
+                  </svg>
+                  Фото входа
+                </span>
+              </button>
 
-          <a class="btn btn--teal btn--stack" href="https://wa.me/79603636636" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp клиники">
-            <span class="btn-top-row">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
-              </svg>
-              <span>WhatsApp</span>
-            </span>
-            <span class="btn-sub">Написать в чат</span>
-          </a>
-        </div>
+              <div class="hero-meta">
+                <span class="hero-eyebrow">Регистратура и запись</span>
+                <h1 class="hero-title" id="hero-heading">ОртоКлиник</h1>
+                <p class="hero-desc">Многопрофильный медицинский центр · Махачкала</p>
+              </div>
 
-        <nav class="link-list" aria-label="Ссылки и соцсети клиники">
-          <a class="link-item" href="https://t.me/ortoclinicmhk" target="_blank" rel="noopener noreferrer" aria-label="Телеграм клиники @ortoclinicmhk">
-            <span class="link-item-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/>
-                <path d="m21.854 2.147-10.94 10.939"/>
-              </svg>
-            </span>
-            <span class="link-item-body">
-              <span class="link-item-title">Телеграм</span>
-              <span class="link-item-meta">@ortoclinicmhk</span>
-            </span>
-            <span class="link-item-chevron" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m9 18 6-6-6-6"/>
-              </svg>
-            </span>
-          </a>
+              <div class="hero-actions">
+                <a class="hero-btn hero-btn--call" href="tel:+79882916636" aria-label="Позвонить в регистратуру ОртоКлиник по номеру +7 988 291-66-36">
+                  <span class="hero-btn-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                  </span>
+                  <span class="hero-btn-text">
+                    <span class="hero-btn-title">Позвонить</span>
+                    <span class="hero-btn-sub">+7 (988) 291-66-36</span>
+                  </span>
+                </a>
 
-          <a class="link-item" href="https://www.instagram.com/orto_clinic_mhk" target="_blank" rel="noopener noreferrer" aria-label="Instagram клиники @orto_clinic_mhk">
-            <span class="link-item-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-              </svg>
-            </span>
-            <span class="link-item-body">
-              <span class="link-item-title">Instagram</span>
-              <span class="link-item-meta">@orto_clinic_mhk</span>
-            </span>
-            <span class="link-item-chevron" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m9 18 6-6-6-6"/>
-              </svg>
-            </span>
-          </a>
+                <a class="hero-btn hero-btn--wa" href="https://wa.me/79603636636" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp ОртоКлиник">
+                  <span class="hero-btn-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>
+                    </svg>
+                  </span>
+                  <span class="hero-btn-text">
+                    <span class="hero-btn-title">WhatsApp</span>
+                    <span class="hero-btn-sub">Написать в чат</span>
+                  </span>
+                </a>
+              </div>
+            </article>
 
-          <a class="link-item" href="https://ortoclinic-05.ru/" target="_blank" rel="noopener noreferrer" aria-label="Наш сайт ortoclinic-05.ru">
-            <span class="link-item-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/>
-                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
-                <path d="M2 12h20"/>
-              </svg>
-            </span>
-            <span class="link-item-body">
-              <span class="link-item-title">Наш сайт</span>
-              <span class="link-item-meta">ortoclinic-05.ru</span>
-            </span>
-            <span class="link-item-chevron" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m9 18 6-6-6-6"/>
-              </svg>
-            </span>
-          </a>
-        </nav>
-      </section>
+            <div class="home-right-col">
+              <div class="channels-bento" aria-label="Официальные каналы клиники">
+                <a class="channel-tile" href="https://t.me/ortoclinicmhk" target="_blank" rel="noopener noreferrer" aria-label="Телеграм ОртоКлиник @ortoclinicmhk">
+                  <span class="channel-badge" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>
+                    </svg>
+                  </span>
+                  <span class="channel-copy">
+                    <span class="channel-name">Телеграм</span>
+                    <span class="channel-handle">@ortoclinicmhk</span>
+                  </span>
+                </a>
 
-      <!-- Dark Indigo Showcase: Plastic Surgery + Results (32px top radius, arrows moved under photo) -->
-      <section class="showcase-section" id="plastika" aria-labelledby="plastika-heading">
-        <h2 class="showcase-heading" id="plastika-heading">Пластика лица и тела</h2>
-        <p class="showcase-lead">Консультации и запись в отделение пластической хирургии</p>
+                <a class="channel-tile" href="https://www.instagram.com/orto_clinic_mhk" target="_blank" rel="noopener noreferrer" aria-label="Instagram ОртоКлиник @orto_clinic_mhk">
+                  <span class="channel-badge channel-badge--teal" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                    </svg>
+                  </span>
+                  <span class="channel-copy">
+                    <span class="channel-name">Instagram</span>
+                    <span class="channel-handle">@orto_clinic_mhk</span>
+                  </span>
+                </a>
 
-        <!-- Clean Slider (zero arrows covering faces) -->
-        <div class="slider-frame" id="gallery-stage">
-          <span class="slider-counter" id="gallery-counter">1 / 6</span>
+                <a class="channel-tile channel-tile--wide" href="https://ortoclinic-05.ru/" target="_blank" rel="noopener noreferrer" aria-label="Официальный сайт ortoclinic-05.ru">
+                  <span class="channel-left">
+                    <span class="channel-badge" aria-hidden="true">
+                      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>
+                      </svg>
+                    </span>
+                    <span class="channel-copy">
+                      <span class="channel-name">Наш сайт</span>
+                      <span class="channel-handle">ortoclinic-05.ru</span>
+                    </span>
+                  </span>
+                  <span class="channel-arrow" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+                    </svg>
+                  </span>
+                </a>
+              </div>
 
-          <button class="slider-zoom" type="button" id="gallery-zoom" aria-label="Открыть фото во весь экран">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="15 3 21 3 21 9"/>
-              <polyline points="9 21 3 21 3 15"/>
-              <line x1="21" x2="14" y1="3" y2="10"/>
-              <line x1="3" x2="10" y1="21" y2="14"/>
-            </svg>
-            <span>Крупнее</span>
-          </button>
-
-          <span class="slider-ba-label slider-ba-label--before" id="label-before" aria-hidden="true">До</span>
-          <span class="slider-ba-label slider-ba-label--after" id="label-after" aria-hidden="true">После</span>
-
-          <div class="slider-track" id="gallery-slides">
-            <div class="slider-slide">
-              <img src="../assets/img/plastika/case-1.webp" alt="Результат пластики до и после — фото 1" width="960" height="960" loading="lazy">
-            </div>
-            <div class="slider-slide">
-              <img src="../assets/img/plastika/case-2.webp" alt="Результат пластики до и после — фото 2" width="960" height="960" loading="lazy">
-            </div>
-            <div class="slider-slide">
-              <img class="is-contain" src="../assets/img/plastika/case-3.webp" alt="Результат пластики до и после — фото 3" width="960" height="720" loading="lazy">
-            </div>
-            <div class="slider-slide">
-              <img src="../assets/img/plastika/case-4.webp" alt="Результат пластики до и после — фото 4" width="960" height="960" loading="lazy">
-            </div>
-            <div class="slider-slide">
-              <img src="../assets/img/plastika/case-5.webp" alt="Результат пластики до и после — фото 5" width="960" height="960" loading="lazy">
-            </div>
-            <div class="slider-slide">
-              <img src="../assets/img/plastika/case-6.webp" alt="Результат пластики до и после — фото 6" width="960" height="960" loading="lazy">
+              <div class="desktop-info-card">
+                <div class="desktop-info-head">
+                  <span class="desktop-info-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="desktop-info-kicker">Адрес и график работы</span>
+                    <p class="desktop-info-title">Махачкала, ул. Абдуллы Алиева, 3</p>
+                  </div>
+                </div>
+                <div class="desktop-info-pills">
+                  <span class="desktop-info-pill">Пн–Пт 08:00–18:00</span>
+                  <span class="desktop-info-pill">Сб 09:00–16:00</span>
+                  <span class="desktop-info-pill">Вс выходной</span>
+                </div>
+                <a class="desktop-info-link" href="#contacts">
+                  <span>Открыть карту и кнопки маршрута</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- Unified Controls Under Photo -->
-        <div class="slider-controls">
-          <button class="slider-nav-pill" type="button" id="gallery-prev" aria-label="Предыдущее фото">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m15 18-6-6 6-6"/>
-            </svg>
-          </button>
-
-          <div class="slider-dots" role="tablist" aria-label="Индикаторы слайдера до и после">
-            <button class="slider-dot is-active" type="button" data-slide="0" aria-label="Показать фото 1" aria-selected="true"></button>
-            <button class="slider-dot" type="button" data-slide="1" aria-label="Показать фото 2" aria-selected="false"></button>
-            <button class="slider-dot" type="button" data-slide="2" aria-label="Показать фото 3" aria-selected="false"></button>
-            <button class="slider-dot" type="button" data-slide="3" aria-label="Показать фото 4" aria-selected="false"></button>
-            <button class="slider-dot" type="button" data-slide="4" aria-label="Показать фото 5" aria-selected="false"></button>
-            <button class="slider-dot" type="button" data-slide="5" aria-label="Показать фото 6" aria-selected="false"></button>
+        <!-- =========================================================
+             SPECIALISTS (Circular portraits + Future Doctors Slot)
+             ========================================================= -->
+        <section class="band" aria-labelledby="doctors-heading">
+          <div class="section-head">
+            <h2 class="section-title" id="doctors-heading">Специалисты</h2>
+            <span class="section-tag">Команда</span>
           </div>
 
-          <button class="slider-nav-pill" type="button" id="gallery-next" aria-label="Следующее фото">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m9 18 6-6-6-6"/>
-            </svg>
-          </button>
-        </div>
+          <div class="doctors-grid">
+            <article class="doctor-card">
+              <div class="doctor-avatar-wrap">
+                <img class="doctor-avatar" src="../assets/img/doctors/doctor-1.webp" alt="Врач клиники ОртоКлиник" width="480" height="480" loading="lazy">
+              </div>
+              <div class="doctor-body">
+                <span class="doctor-role">Пластический хирург</span>
+                <h3 class="doctor-name">Мурад Гаджиев</h3>
+                <p class="doctor-note">Консультации и эстетическая хирургия</p>
+              </div>
+            </article>
 
-        <!-- High-Contrast Department Contacts (White Primary + Frosted WhatsApp + Pill Instagram) -->
-        <div class="showcase-contacts">
-          <div class="showcase-cta-grid">
-            <a class="btn btn--white btn--stack" href="tel:+79893636636" aria-label="Позвонить в отделение пластики +7 (989) 363-66-36">
-              <span class="btn-top-row">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            <article class="doctor-card">
+              <div class="doctor-avatar-wrap">
+                <img class="doctor-avatar" src="../assets/img/doctors/doctor-2.webp" alt="Специалист клиники ОртоКлиник" width="480" height="480" loading="lazy">
+              </div>
+              <div class="doctor-body">
+                <span class="doctor-role doctor-role--indigo">Врач-специалист</span>
+                <h3 class="doctor-name">Амина Магомедова</h3>
+                <p class="doctor-note">Консультативный приём и сопровождение</p>
+              </div>
+            </article>
+
+            <div class="doctor-card doctor-card--placeholder">
+              <span class="doctor-placeholder-circle" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"/><path d="M12 5v14"/>
                 </svg>
-                <span>Позвонить в отделение</span>
               </span>
-              <span class="btn-sub">+7 (989) 363-66-36</span>
+              <div class="doctor-body">
+                <span class="doctor-role doctor-role--indigo">Скоро</span>
+                <h3 class="doctor-name">Новые специалисты</h3>
+                <p class="doctor-note">Раздел дополняется — здесь появятся фото и профили других врачей</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 2: ПЛАСТИКА ЛИЦА И ТЕЛА (Light Bento Showcase)
+             ========================================================= -->
+        <section class="band" id="plastika" aria-labelledby="plastika-heading">
+          <div class="plastika-card">
+            <div class="plastika-info-col">
+              <div class="plastika-top">
+                <span class="section-tag">Отделение</span>
+                <h2 class="plastika-title" id="plastika-heading">Пластика лица и тела</h2>
+                <p class="plastika-subtitle">Консультации и запись в отделение пластической хирургии</p>
+              </div>
+
+              <div class="plastika-contacts">
+                <div class="plastika-btn-row">
+                  <a class="p-btn p-btn--call" href="tel:+79893636636" aria-label="Позвонить в отделение пластики лица и тела по номеру +7 989 363-66-36">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    <span class="p-btn-text">
+                      <span class="p-btn-label">Позвонить</span>
+                      <span class="p-btn-sub">+7 (989) 363-66-36</span>
+                    </span>
+                  </a>
+
+                  <a class="p-btn p-btn--wa" href="https://wa.me/79893636636" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp отделения пластики">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>
+                    </svg>
+                    <span class="p-btn-text">
+                      <span class="p-btn-label">WhatsApp</span>
+                      <span class="p-btn-sub">Отделение</span>
+                    </span>
+                  </a>
+                </div>
+
+                <a class="plastika-ig-pill" href="https://www.instagram.com/ortoclinic_plastika" target="_blank" rel="noopener noreferrer" aria-label="Instagram отделения пластики @ortoclinic_plastika">
+                  <span class="plastika-ig-left">
+                    <span class="plastika-ig-icon" aria-hidden="true">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                      </svg>
+                    </span>
+                    <span class="plastika-ig-label">Instagram</span>
+                  </span>
+                  <span class="plastika-ig-handle">@ortoclinic_plastika</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="slider-wrap" id="results-slider">
+              <div class="slider-viewport" id="slider-viewport">
+                <div class="slider-track" id="slider-track">
+                  <figure class="slide-item" data-has-labels="true">
+                    <img src="../assets/img/plastika/case-1.webp" alt="Результат пластики до и после — пример 1" width="960" height="960" loading="lazy">
+                    <span class="slide-badge-label slide-badge-label--left">До</span>
+                    <span class="slide-badge-label slide-badge-label--right">После</span>
+                  </figure>
+                  <figure class="slide-item" data-has-labels="false">
+                    <img src="../assets/img/plastika/case-2.webp" alt="Результат пластики до и после — пример 2" width="960" height="960" loading="lazy">
+                  </figure>
+                  <figure class="slide-item slide-item--contain" data-has-labels="false">
+                    <img src="../assets/img/plastika/case-3.webp" alt="Результат пластики до и после — пример 3" width="960" height="720" loading="lazy">
+                  </figure>
+                  <figure class="slide-item" data-has-labels="true">
+                    <img src="../assets/img/plastika/case-4.webp" alt="Результат пластики до и после — пример 4" width="960" height="960" loading="lazy">
+                    <span class="slide-badge-label slide-badge-label--left">До</span>
+                    <span class="slide-badge-label slide-badge-label--right">После</span>
+                  </figure>
+                  <figure class="slide-item" data-has-labels="true">
+                    <img src="../assets/img/plastika/case-5.webp" alt="Результат пластики до и после — пример 5" width="960" height="960" loading="lazy">
+                    <span class="slide-badge-label slide-badge-label--left">До</span>
+                    <span class="slide-badge-label slide-badge-label--right">После</span>
+                  </figure>
+                  <figure class="slide-item" data-has-labels="false">
+                    <img src="../assets/img/plastika/case-6.webp" alt="Результат пластики до и после — пример 6" width="960" height="960" loading="lazy">
+                  </figure>
+                </div>
+
+                <div class="slider-hud">
+                  <span class="slider-counter" id="slider-counter">1 / 6</span>
+                  <button class="slider-zoom-btn" type="button" id="slider-zoom-btn" aria-label="Открыть текущее фото в полноэкранном режиме">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/>
+                    </svg>
+                    <span>Крупнее</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="slider-controls-bar" aria-label="Управление слайдером результатов">
+                <button class="slider-nav-btn" type="button" id="slider-prev" aria-label="Предыдущее фото до и после">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m15 18-6-6 6-6"/>
+                  </svg>
+                </button>
+                <div class="slider-dots" id="slider-dots" role="tablist" aria-label="Выбор фотографии результата"></div>
+                <button class="slider-nav-btn" type="button" id="slider-next" aria-label="Следующее фото до и после">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 3: ДИАГНОСТИКА (Enriched Bento + Densitometry Photo)
+             ========================================================= -->
+        <section class="band" id="diagnostics" aria-labelledby="diagnostics-heading">
+          <div class="section-head">
+            <h2 class="section-title" id="diagnostics-heading">Диагностика</h2>
+            <span class="section-tag section-tag--teal">Оборудование</span>
+          </div>
+          <p class="section-subtitle">Обследования костной ткани, суставов и внутренних органов в одном здании</p>
+
+          <div class="diag-bento">
+            <article class="diag-hero">
+              <div class="diag-media">
+                <img src="../assets/img/densitometry.webp" alt="Кабинет денситометрии в медицинском центре ОртоКлиник" width="960" height="540" loading="lazy">
+                <span class="diag-pill">Денситометр</span>
+              </div>
+              <div class="diag-hero-body">
+                <h3 class="diag-card-title">Денситометрия</h3>
+                <p class="diag-card-desc">Диагностика плотности костной ткани и выявление остеопороза на ранней стадии с высокой точностью измерений.</p>
+                <div class="diag-chips">
+                  <span class="diag-chip">Безболезненно</span>
+                  <span class="diag-chip">Точная оценка ткани</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="diag-subcard">
+              <span class="diag-subicon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>
+                </svg>
+              </span>
+              <h3 class="diag-subtitle">Цифровой рентген</h3>
+              <p class="diag-subdesc">Чёткие снимки суставов, позвоночника и грудной клетки.</p>
+            </article>
+
+            <article class="diag-subcard">
+              <span class="diag-subicon diag-subicon--teal" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+              </span>
+              <h3 class="diag-subtitle">УЗИ-диагностика</h3>
+              <p class="diag-subdesc">Обследование внутренних органов, сосудов и мягких тканей.</p>
+            </article>
+
+            <a class="diag-cta-bar" href="tel:+79882916636" aria-label="Записаться на диагностику через регистратуру +7 988 291-66-36">
+              <span>Запись на диагностику через регистратуру</span>
+              <span class="diag-cta-num">+7 (988) 291-66-36 →</span>
             </a>
+          </div>
+        </section>
 
-            <a class="btn btn--glass" href="https://wa.me/79893636636" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp отделения пластики">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
-              </svg>
-              <span>WhatsApp</span>
-            </a>
+        <!-- =========================================================
+             SECTION 4: АДРЕС И ГРАФИК РАБОТЫ
+             ========================================================= -->
+        <section class="band" id="contacts" aria-labelledby="contacts-heading">
+          <div class="section-head">
+            <h2 class="section-title" id="contacts-heading">Адрес и график</h2>
+            <span class="section-tag">Махачкала</span>
           </div>
 
-          <a class="showcase-ig-pill" href="https://www.instagram.com/ortoclinic_plastika" target="_blank" rel="noopener noreferrer" aria-label="Instagram отделения пластики @ortoclinic_plastika">
-            <span class="link-item-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-              </svg>
-            </span>
-            <span class="link-item-body">
-              <span class="link-item-title">Instagram</span>
-              <span class="link-item-meta">@ortoclinic_plastika</span>
-            </span>
-            <span class="link-item-chevron" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m9 18 6-6-6-6"/>
-              </svg>
-            </span>
-          </a>
-        </div>
-      </section>
+          <div class="contacts-bento">
+            <article class="map-card">
+              <div class="map-box">
+                <iframe
+                  id="yandex-map-frame"
+                  class="map-frame"
+                  data-src="https://yandex.ru/map-widget/v1/?ll=47.492842%2C42.975712&z=16&pt=47.492842,42.975712,pm2rdm"
+                  width="100%"
+                  height="200"
+                  loading="lazy"
+                  title="Карта расположения ОртоКлиник — ул. Абдуллы Алиева, 3"
+                  allowfullscreen
+                ></iframe>
+                <div class="map-fallback" id="map-fallback">
+                  <span class="map-pin" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+                    </svg>
+                  </span>
+                  <strong>ул. Абдуллы Алиева, 3</strong>
+                  <span>Махачкала · Построить маршрут кнопками ниже</span>
+                </div>
+              </div>
 
-      <!-- Light Teal Section: Unified Informational Diagnostics Card (not button-like) -->
-      <section class="diagnostics-section" id="diagnostics" aria-labelledby="diagnostics-heading">
-        <h2 class="section-heading" id="diagnostics-heading">Диагностика</h2>
-        <div class="diag-card">
-          <ul class="diag-list">
-            <li class="diag-row">
-              <span class="diag-row-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
-                  <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
-                  <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
-                  <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
-                  <path d="M7 12h10"/>
-                </svg>
-              </span>
-              <span class="diag-row-title">Цифровой рентген</span>
-            </li>
+              <div class="address-block">
+                <span class="address-kicker">Адрес медицинского центра</span>
+                <p class="address-main">ул. Абдуллы Алиева, 3</p>
+                <p class="address-city">г. Махачкала, Республика Дагестан</p>
+              </div>
 
-            <li class="diag-row">
-              <span class="diag-row-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>
-                </svg>
-              </span>
-              <span class="diag-row-title">УЗИ-диагностика</span>
-            </li>
+              <div class="address-actions">
+                <a class="addr-btn addr-btn--primary" href="https://yandex.ru/maps/37/makhachkala/house/ulitsa_abdully_alieva_3/Y04YcQQXSkUOQFptfXt2dnplZg==/" target="_blank" rel="noopener noreferrer" aria-label="Открыть адрес ОртоКлиник в Яндекс Картах">
+                  Яндекс Карты
+                </a>
+                <a class="addr-btn addr-btn--secondary" href="https://2gis.ru/makhachkala/firm/70000001068713297" target="_blank" rel="noopener noreferrer" aria-label="Открыть карточку ОртоКлиник в 2ГИС">
+                  2ГИС
+                </a>
+                <button class="addr-btn addr-btn--copy" type="button" id="copy-address-btn" data-address="г. Махачкала, ул. Абдуллы Алиева, 3" aria-label="Скопировать адрес клиники">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                  </svg>
+                  <span id="copy-address-label">Скопировать адрес</span>
+                </button>
+              </div>
+            </article>
 
-            <li class="diag-row">
-              <span class="diag-row-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/>
-                </svg>
-              </span>
-              <span class="diag-row-title">Денситометрия</span>
-            </li>
-          </ul>
-        </div>
-      </section>
+            <article class="schedule-card">
+              <div class="schedule-top">
+                <h3 class="schedule-heading">График работы</h3>
+                <span class="schedule-live" id="schedule-live">Открыто сейчас</span>
+              </div>
 
-      <!-- White Section: Single Card for Address, Yandex Map & Compact Schedule -->
-      <section class="address-section" id="contacts" aria-labelledby="contacts-heading">
-        <h2 class="section-heading" id="contacts-heading">Адрес и график</h2>
-
-        <div class="address-card">
-          <div class="map-box" id="map-box">
-            <div class="map-fallback" id="map-fallback">
-              <span class="map-fallback-pin" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-                  <circle cx="12" cy="10" r="3"/>
-                </svg>
-              </span>
-              <span class="map-fallback-title">Махачкала, ул. Абдуллы Алиева, 3</span>
-              <span class="map-fallback-sub">Медицинский центр «ОртоКлиник»</span>
-            </div>
-
-            <iframe
-              class="map-iframe"
-              id="yandex-map-iframe"
-              title="Яндекс Карта — Махачкала, ул. Абдуллы Алиева, 3"
-              src="https://yandex.ru/map-widget/v1/?ll=47.492842%2C42.975712&amp;pt=47.492842%2C42.975712%2Cpm2rdm&amp;z=17&amp;l=map"
-              width="100%"
-              height="200"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen
-            ></iframe>
+              <div class="schedule-rows" aria-label="Часы работы медицинского центра">
+                <div class="schedule-row" data-days="1,2,3,4,5">
+                  <span class="schedule-day">
+                    <span class="schedule-today-dot" aria-hidden="true"></span>
+                    <span>Пн – Пт</span>
+                  </span>
+                  <span class="schedule-time">08:00 – 18:00</span>
+                </div>
+                <div class="schedule-row" data-days="6">
+                  <span class="schedule-day">
+                    <span class="schedule-today-dot" aria-hidden="true"></span>
+                    <span>Суббота</span>
+                  </span>
+                  <span class="schedule-time">09:00 – 16:00</span>
+                </div>
+                <div class="schedule-row" data-days="0">
+                  <span class="schedule-day">
+                    <span class="schedule-today-dot" aria-hidden="true"></span>
+                    <span>Воскресенье</span>
+                  </span>
+                  <span class="schedule-time">Выходной</span>
+                </div>
+              </div>
+            </article>
           </div>
-
-          <p class="address-value">Махачкала, ул. Абдуллы Алиева, 3</p>
-
-          <div class="map-buttons">
-            <a class="btn btn--indigo btn--map" href="https://yandex.ru/maps/37/makhachkala/house/ulitsa_abdully_alieva_3/Y04YcQQXSkUOQFptfXt2dnplZg==/" target="_blank" rel="noopener noreferrer" aria-label="Открыть адрес на Яндекс Картах">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-                <circle cx="12" cy="10" r="3"/>
-              </svg>
-              <span>Яндекс Карты</span>
-            </a>
-
-            <a class="btn btn--outline" href="https://2gis.ru/makhachkala/firm/70000001068713297" target="_blank" rel="noopener noreferrer" aria-label="Открыть клинику в 2ГИС">
-              <span>2ГИС</span>
-            </a>
-
-            <button class="btn btn--outline" type="button" id="copy-address-btn" data-address="Махачкала, ул. Абдуллы Алиева, 3" aria-label="Скопировать адрес клиники">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
-              </svg>
-              <span id="copy-address-label">Скопировать</span>
-            </button>
-          </div>
-
-          <hr class="schedule-divider">
-
-          <div class="schedule-header">
-            <span class="schedule-caption">График работы</span>
-            <span class="schedule-live" id="schedule-live">Открыто до 18:00</span>
-          </div>
-
-          <ul class="schedule-table" aria-label="График работы клиники">
-            <li class="schedule-row" data-days="1,2,3,4,5">
-              <span class="schedule-day-wrap">
-                <span class="schedule-today-dot" aria-hidden="true"></span>
-                <span class="schedule-day">Пн–Пт</span>
-              </span>
-              <span class="schedule-hours">08:00–18:00</span>
-            </li>
-            <li class="schedule-row" data-days="6">
-              <span class="schedule-day-wrap">
-                <span class="schedule-today-dot" aria-hidden="true"></span>
-                <span class="schedule-day">Сб</span>
-              </span>
-              <span class="schedule-hours">09:00–16:00</span>
-            </li>
-            <li class="schedule-row" data-days="0">
-              <span class="schedule-day-wrap">
-                <span class="schedule-today-dot" aria-hidden="true"></span>
-                <span class="schedule-day">Вс</span>
-              </span>
-              <span class="schedule-hours">выходной</span>
-            </li>
-          </ul>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
 
-    <!-- Solid Dark Indigo Footer (Transparent White Logo + Structured 2-Tier Grid) -->
+    <!-- =========================================================
+         AIRY LIGHT FOOTER
+         ========================================================= -->
     <footer class="site-footer">
-      <div class="footer-top">
-        <a class="footer-logo-link" href="https://ortoclinic-05.ru/" target="_blank" rel="noopener noreferrer" aria-label="ОртоКлиник — официальный сайт">
-          <img class="footer-logo-img" src="../assets/img/logo-white.webp" alt="ОртоКлиник" width="640" height="321">
+      <a href="https://ortoclinic-05.ru/" target="_blank" rel="noopener noreferrer" aria-label="Сайт ОртоКлиник">
+        <img class="footer-logo" src="../assets/img/logo.webp" alt="ОртоКлиник" width="640" height="321" loading="lazy">
+      </a>
+
+      <div class="footer-socials" aria-label="Быстрые ссылки на связь">
+        <a class="footer-icon-link" href="tel:+79882916636" aria-label="Позвонить в ОртоКлиник +7 988 291-66-36">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
         </a>
-
-        <div class="footer-socials" aria-label="Основные контакты клиники">
-          <a class="footer-social-link" href="tel:+79882916636" aria-label="Позвонить в клинику +7 (988) 291-66-36">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-            </svg>
-          </a>
-          <a class="footer-social-link" href="https://wa.me/79603636636" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp клиники">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
-            </svg>
-          </a>
-          <a class="footer-social-link" href="https://t.me/ortoclinicmhk" target="_blank" rel="noopener noreferrer" aria-label="Телеграм клиники @ortoclinicmhk">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/>
-              <path d="m21.854 2.147-10.94 10.939"/>
-            </svg>
-          </a>
-          <a class="footer-social-link" href="https://www.instagram.com/orto_clinic_mhk" target="_blank" rel="noopener noreferrer" aria-label="Instagram клиники @orto_clinic_mhk">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-            </svg>
-          </a>
-        </div>
+        <a class="footer-icon-link" href="https://wa.me/79603636636" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ОртоКлиник">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>
+          </svg>
+        </a>
+        <a class="footer-icon-link" href="https://t.me/ortoclinicmhk" target="_blank" rel="noopener noreferrer" aria-label="Телеграм @ortoclinicmhk">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>
+          </svg>
+        </a>
+        <a class="footer-icon-link" href="https://www.instagram.com/orto_clinic_mhk" target="_blank" rel="noopener noreferrer" aria-label="Instagram @orto_clinic_mhk">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+          </svg>
+        </a>
       </div>
-
-      <hr class="footer-divider">
 
       <p class="footer-copy">© 2026 ОртоКлиник / OrtoClinic</p>
 
@@ -409,33 +490,52 @@
     </footer>
   </div>
 
-  <!-- Fullscreen Lightbox (closes on X, backdrop tap, Escape, or swipe down) -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии до и после">
-    <div class="lightbox-inner" id="lightbox-inner">
-      <div class="lightbox-bar">
-        <span id="lightbox-caption">Результат 1 / 6</span>
-        <div class="lightbox-actions">
-          <button class="lightbox-btn" type="button" id="lightbox-prev" aria-label="Предыдущее фото">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m15 18-6-6 6-6"/>
-            </svg>
-          </button>
-          <button class="lightbox-btn" type="button" id="lightbox-next" aria-label="Следующее фото">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m9 18 6-6-6-6"/>
-            </svg>
-          </button>
-          <button class="lightbox-btn" type="button" id="lightbox-close" aria-label="Закрыть просмотр">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 6 6 18M6 6l12 12"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-      <img class="lightbox-img" id="lightbox-img" src="../assets/img/plastika/case-1.webp" alt="Результат пластической хирургии до и после" width="960" height="960">
-    </div>
+  <!-- =========================================================
+       FLOATING BOTTOM PILL MENU (Ref 1 Style)
+       ========================================================= -->
+  <nav class="floating-dock" id="floating-dock" aria-label="Быстрая навигация по странице">
+    <a class="dock-item is-active" href="#home" data-target="home" aria-label="Главная" aria-current="location">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span class="dock-label">Главная</span>
+    </a>
+
+    <a class="dock-item" href="#plastika" data-target="plastika" aria-label="Пластика">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
+      </svg>
+      <span class="dock-label">Пластика</span>
+    </a>
+
+    <a class="dock-item" href="#diagnostics" data-target="diagnostics" aria-label="Диагностика">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+      </svg>
+      <span class="dock-label">Диагностика</span>
+    </a>
+
+    <a class="dock-item" href="#contacts" data-target="contacts" aria-label="Адрес">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+      </svg>
+      <span class="dock-label">Адрес</span>
+    </a>
+  </nav>
+
+  <!-- =========================================================
+       FULLSCREEN PHOTO VIEWER (Lightbox)
+       ========================================================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+    <button class="lightbox-close" type="button" id="lightbox-close" aria-label="Закрыть просмотр">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+      </svg>
+    </button>
+    <img class="lightbox-img" id="lightbox-img" alt="">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
   </div>
 
-  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/main.js" defer></script>
 </body>
 </html>
