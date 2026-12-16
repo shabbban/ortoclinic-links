@@ -42,7 +42,7 @@
 
   function updateClinicStatus() {
     const { day, minutes } = getMakhachkalaTime();
-    const dot = document.getElementById("clinic-status-dot");
+    const statusPill = document.getElementById("clinic-status");
     const statusText = document.getElementById("clinic-status-text");
     const scheduleLive = document.getElementById("schedule-live");
 
@@ -73,12 +73,12 @@
       label = "Откроемся в понедельник в 08:00";
     }
 
-    if (dot) dot.classList.toggle("is-closed", !isOpen);
+    if (statusPill) statusPill.classList.toggle("is-closed", !isOpen);
     if (statusText) statusText.textContent = label;
 
     if (scheduleLive) {
       scheduleLive.textContent = label;
-      scheduleLive.classList.toggle("is-hidden", !isOpen);
+      scheduleLive.classList.toggle("is-closed", !isOpen);
     }
 
     document.querySelectorAll(".schedule-row[data-days]").forEach((row) => {
@@ -182,7 +182,6 @@
       if (e.key === "ArrowRight") goTo(current + 1);
     });
 
-    // Touch swipe on inline slider (iOS Safari + Android Chrome)
     let touchStartX = 0;
     let touchStartY = 0;
     stageEl.addEventListener(
@@ -205,7 +204,6 @@
       { passive: true }
     );
 
-    // Swipe down (close) & swipe left/right inside fullscreen lightbox
     if (lightbox && lightboxInner) {
       let lbX = 0;
       let lbY = 0;
@@ -294,14 +292,21 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 4. Yandex Map Offline / Sandbox Fallback
+  // 4. Yandex Map Offline Fallback & Clean Hide on Load
   // ---------------------------------------------------------------------------
   function initMapFallback() {
     const iframe = document.getElementById("yandex-map-iframe");
-    if (!iframe) return;
+    const fallback = document.getElementById("map-fallback");
+    if (!iframe || !fallback) return;
 
     function showFallback() {
       iframe.classList.add("is-hidden");
+      fallback.classList.remove("is-hidden");
+    }
+
+    function hideFallback() {
+      iframe.classList.remove("is-hidden");
+      fallback.classList.add("is-hidden");
     }
 
     if (navigator.onLine === false) {
@@ -311,9 +316,8 @@
 
     iframe.addEventListener("error", showFallback);
 
-    // Probe Yandex widget availability so offline/sandbox browsers show clean static block
     const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-    const timer = ctrl ? setTimeout(() => ctrl.abort(), 2500) : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 3000) : null;
 
     fetch("https://yandex.ru/map-widget/v1/", {
       mode: "no-cors",
@@ -321,6 +325,7 @@
     })
       .then(() => {
         if (timer) clearTimeout(timer);
+        hideFallback();
       })
       .catch(() => {
         if (timer) clearTimeout(timer);
