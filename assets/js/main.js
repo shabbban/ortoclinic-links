@@ -339,79 +339,142 @@
     if (!dock) return;
 
     const links = Array.from(dock.querySelectorAll(".dock-item[data-target]"));
-    const sections = links
-      .map((link) => document.getElementById(link.dataset.target))
-      .filter(Boolean);
+    const items = links
+      .map((link) => ({
+        id: link.dataset.target,
+        link,
+        section: document.getElementById(link.dataset.target),
+      }))
+      .filter((item) => item.section);
+
+    if (!items.length) return;
+
+    let currentActiveId = "home";
+    let isProgrammaticScroll = false;
+    let holdClickedUntilUserScroll = false;
+    let settledY = window.scrollY;
+    let scrollUnlockTimer = null;
+    let rafPending = false;
 
     function setActive(id) {
-      links.forEach((link) => {
-        const active = link.dataset.target === id;
-        link.classList.toggle("is-active", active);
+      if (!id || id === currentActiveId) return;
+      currentActiveId = id;
+      items.forEach((item) => {
+        const active = item.id === id;
+        item.link.classList.toggle("is-active", active);
         if (active) {
-          link.setAttribute("aria-current", "location");
+          item.link.setAttribute("aria-current", "location");
         } else {
-          link.removeAttribute("aria-current");
+          item.link.removeAttribute("aria-current");
         }
       });
     }
 
-    links.forEach((link) => {
+    function finishProgrammaticScroll() {
+      clearTimeout(scrollUnlockTimer);
+      isProgrammaticScroll = false;
+      settledY = window.scrollY;
+    }
+
+    function computeActiveFromScroll() {
+      const scrollY = window.scrollY;
+      const winH = window.innerHeight;
+      const maxScrollY = Math.max(0, document.documentElement.scrollHeight - winH);
+
+      if (scrollY <= 28) {
+        return "home";
+      }
+
+      if (maxScrollY > 0 && scrollY >= maxScrollY - 8) {
+        return items[items.length - 1].id;
+      }
+
+      const readingLine = Math.min(winH * 0.36, 280);
+      let activeId = items[0].id;
+
+      for (const item of items) {
+        const rectTop = item.section.getBoundingClientRect().top;
+        if (rectTop <= readingLine) {
+          activeId = item.id;
+        }
+      }
+      return activeId;
+    }
+
+    function handleScroll() {
+      if (isProgrammaticScroll) {
+        clearTimeout(scrollUnlockTimer);
+        scrollUnlockTimer = setTimeout(finishProgrammaticScroll, 180);
+        return;
+      }
+
+      if (holdClickedUntilUserScroll) {
+        if (Math.abs(window.scrollY - settledY) < 28) {
+          return;
+        }
+        holdClickedUntilUserScroll = false;
+      }
+
+      setActive(computeActiveFromScroll());
+    }
+
+    items.forEach(({ id, link, section }) => {
       link.addEventListener("click", (e) => {
-        const targetId = link.dataset.target;
-        setActive(targetId);
-        if (targetId === "home") {
-          e.preventDefault();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-          history.replaceState(null, "", "#home");
-        }
-      });
+        e.preventDefault();
+        setActive(id);
+        isProgrammaticScroll = true;
+        holdClickedUntilUserScroll = true;
+        clearTimeout(scrollUnlockTimer);
+
+      const targetY = computeTargetScrollY(id, section);
+      history.replaceState(null, "", "#" + id);
+
+      if (Math.abs(window.scrollY - targetY) < 2) {
+        finishProgrammaticScroll();
+        return;
+      }
+
+      scrollUnlockTimer = setTimeout(finishProgrammaticScroll, 1200);
+      window.scrollTo({ top: targetY, behavior: "smooth" });
     });
+  });
 
-    if ("IntersectionObserver" in window && sections.length) {
-      const visibleRatios = new Map();
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            visibleRatios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
-          });
+  function computeTargetScrollY(id, section) {
+    const maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if (id === "home") return 0;
+    return Math.max(
+      0,
+      Math.min(section.getBoundingClientRect().top + window.scrollY - 18, maxScrollY)
+    );
+  }
 
-          // If user scrolled to bottom of page, activate last section
-          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48) {
-            setActive(sections[sections.length - 1].id);
-            return;
-          }
+  if ("onscrollend" in window) {
+    window.addEventListener("scrollend", () => {
+      if (isProgrammaticScroll) finishProgrammaticScroll();
+    });
+  }
 
-          let bestId = null;
-          let bestRatio = 0;
-          for (const [id, ratio] of visibleRatios.entries()) {
-            if (ratio > bestRatio) {
-              bestRatio = ratio;
-              bestId = id;
-            }
-          }
-          if (bestId) setActive(bestId);
-        },
-        {
-          rootMargin: "-18% 0px -38% 0px",
-          threshold: [0.1, 0.25, 0.5, 0.75],
-        }
-      );
-
-      sections.forEach((sec) => observer.observe(sec));
-    }
-
-    // Also update bottom-scroll snap cleanly
+  ["wheel", "touchmove"].forEach((evt) => {
     window.addEventListener(
-      "scroll",
+      evt,
       () => {
-        if (window.scrollY < 40) {
-          setActive("home");
-        } else if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 36) {
-          setActive("contacts");
-        }
+        if (isProgrammaticScroll) finishProgrammaticScroll();
       },
       { passive: true }
     );
+  });
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
+
+    const hashId = window.location.hash.replace("#", "");
+    if (items.some((item) => item.id === hashId)) {
+      setActive(hashId);
+      holdClickedUntilUserScroll = true;
+      settledY = window.scrollY;
+    } else {
+      setActive(computeActiveFromScroll());
+    }
   }
 
   document.addEventListener("DOMContentLoaded", () => {

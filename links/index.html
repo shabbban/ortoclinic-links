@@ -32,7 +32,7 @@
     </header>
 
     <main>
-      <div style="display: flex; flex-direction: column; gap: 26px;">
+      <div class="sections-stack">
         <!-- =========================================================
              SECTION 1: ГЛАВНАЯ (Hero + Quick Channels)
              ========================================================= -->
@@ -155,18 +155,20 @@
         </section>
 
         <!-- =========================================================
-             SPECIALISTS (Circular portraits + Future Doctors Slot)
+             PLASTIC SURGEONS (Circular portraits + Future Slot)
              ========================================================= -->
         <section class="band" aria-labelledby="doctors-heading">
-          <div class="section-head">
-            <h2 class="section-title" id="doctors-heading">Специалисты</h2>
-            <span class="section-tag">Команда</span>
+          <div class="section-header-group">
+            <div class="section-head">
+              <h2 class="section-title" id="doctors-heading">Пластические хирурги</h2>
+              <span class="section-tag">Команда</span>
+            </div>
           </div>
 
           <div class="doctors-grid">
             <article class="doctor-card">
               <div class="doctor-avatar-wrap">
-                <img class="doctor-avatar" src="../assets/img/doctors/doctor-1.webp" alt="Врач клиники ОртоКлиник" width="480" height="480" loading="lazy">
+                <img class="doctor-avatar" src="../assets/img/doctors/doctor-1.webp" alt="Пластический хирург ОртоКлиник" width="480" height="480" loading="lazy">
               </div>
               <div class="doctor-body">
                 <span class="doctor-role">Пластический хирург</span>
@@ -177,12 +179,12 @@
 
             <article class="doctor-card">
               <div class="doctor-avatar-wrap">
-                <img class="doctor-avatar" src="../assets/img/doctors/doctor-2.webp" alt="Специалист клиники ОртоКлиник" width="480" height="480" loading="lazy">
+                <img class="doctor-avatar" src="../assets/img/doctors/doctor-2.webp" alt="Пластический хирург ОртоКлиник" width="480" height="480" loading="lazy">
               </div>
               <div class="doctor-body">
-                <span class="doctor-role doctor-role--indigo">Врач-специалист</span>
+                <span class="doctor-role">Пластический хирург</span>
                 <h3 class="doctor-name">Амина Магомедова</h3>
-                <p class="doctor-note">Консультативный приём и сопровождение</p>
+                <p class="doctor-note">Консультативный приём и эстетическая хирургия</p>
               </div>
             </article>
 
@@ -202,13 +204,18 @@
         </section>
 
         <!-- =========================================================
-             SECTION 2: ПЛАСТИКА ЛИЦА И ТЕЛА (Light Bento Showcase)
+             SECTION 2: ПЛАСТИКА ЛИЦА И ТЕЛА (Featured Flagship Showcase)
              ========================================================= -->
         <section class="band" id="plastika" aria-labelledby="plastika-heading">
           <div class="plastika-card">
             <div class="plastika-info-col">
               <div class="plastika-top">
-                <span class="section-tag">Отделение</span>
+                <span class="plastika-flagship-badge">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
+                  </svg>
+                  Ведущее направление
+                </span>
                 <h2 class="plastika-title" id="plastika-heading">Пластика лица и тела</h2>
                 <p class="plastika-subtitle">Консультации и запись в отделение пластической хирургии</p>
               </div>
@@ -251,57 +258,59 @@
             </div>
 
             <div class="slider-wrap" id="results-slider">
-              <div class="slider-viewport" id="slider-viewport">
-                <div class="slider-track" id="slider-track">
-                  <figure class="slide-item" data-has-labels="true">
-                    <img src="../assets/img/plastika/case-1.webp" alt="Результат пластики до и после — пример 1" width="960" height="960" loading="lazy">
-                    <span class="slide-badge-label slide-badge-label--left">До</span>
-                    <span class="slide-badge-label slide-badge-label--right">После</span>
-                  </figure>
-                  <figure class="slide-item" data-has-labels="false">
-                    <img src="../assets/img/plastika/case-2.webp" alt="Результат пластики до и после — пример 2" width="960" height="960" loading="lazy">
-                  </figure>
-                  <figure class="slide-item slide-item--contain" data-has-labels="false">
-                    <img src="../assets/img/plastika/case-3.webp" alt="Результат пластики до и после — пример 3" width="960" height="720" loading="lazy">
-                  </figure>
-                  <figure class="slide-item" data-has-labels="true">
-                    <img src="../assets/img/plastika/case-4.webp" alt="Результат пластики до и после — пример 4" width="960" height="960" loading="lazy">
-                    <span class="slide-badge-label slide-badge-label--left">До</span>
-                    <span class="slide-badge-label slide-badge-label--right">После</span>
-                  </figure>
-                  <figure class="slide-item" data-has-labels="true">
-                    <img src="../assets/img/plastika/case-5.webp" alt="Результат пластики до и после — пример 5" width="960" height="960" loading="lazy">
-                    <span class="slide-badge-label slide-badge-label--left">До</span>
-                    <span class="slide-badge-label slide-badge-label--right">После</span>
-                  </figure>
-                  <figure class="slide-item" data-has-labels="false">
-                    <img src="../assets/img/plastika/case-6.webp" alt="Результат пластики до и после — пример 6" width="960" height="960" loading="lazy">
-                  </figure>
+              <div class="slider-stage">
+                <div class="slider-viewport" id="slider-viewport">
+                  <div class="slider-track" id="slider-track">
+                    <figure class="slide-item" data-has-labels="true">
+                      <img src="../assets/img/plastika/case-1.webp" alt="Результат пластики до и после — пример 1" width="960" height="960" loading="lazy">
+                      <span class="slide-badge-label slide-badge-label--left">До</span>
+                      <span class="slide-badge-label slide-badge-label--right">После</span>
+                    </figure>
+                    <figure class="slide-item" data-has-labels="false">
+                      <img src="../assets/img/plastika/case-2.webp" alt="Результат пластики до и после — пример 2" width="960" height="960" loading="lazy">
+                    </figure>
+                    <figure class="slide-item slide-item--contain" data-has-labels="false">
+                      <img src="../assets/img/plastika/case-3.webp" alt="Результат пластики до и после — пример 3" width="960" height="720" loading="lazy">
+                    </figure>
+                    <figure class="slide-item" data-has-labels="true">
+                      <img src="../assets/img/plastika/case-4.webp" alt="Результат пластики до и после — пример 4" width="960" height="960" loading="lazy">
+                      <span class="slide-badge-label slide-badge-label--left">До</span>
+                      <span class="slide-badge-label slide-badge-label--right">После</span>
+                    </figure>
+                    <figure class="slide-item" data-has-labels="true">
+                      <img src="../assets/img/plastika/case-5.webp" alt="Результат пластики до и после — пример 5" width="960" height="960" loading="lazy">
+                      <span class="slide-badge-label slide-badge-label--left">До</span>
+                      <span class="slide-badge-label slide-badge-label--right">После</span>
+                    </figure>
+                    <figure class="slide-item" data-has-labels="false">
+                      <img src="../assets/img/plastika/case-6.webp" alt="Результат пластики до и после — пример 6" width="960" height="960" loading="lazy">
+                    </figure>
+                  </div>
+
+                  <div class="slider-hud">
+                    <span class="slider-counter" id="slider-counter">1 / 6</span>
+                    <button class="slider-zoom-btn" type="button" id="slider-zoom-btn" aria-label="Открыть текущее фото в полноэкранном режиме">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/>
+                      </svg>
+                      <span>Крупнее</span>
+                    </button>
+                  </div>
                 </div>
 
-                <div class="slider-hud">
-                  <span class="slider-counter" id="slider-counter">1 / 6</span>
-                  <button class="slider-zoom-btn" type="button" id="slider-zoom-btn" aria-label="Открыть текущее фото в полноэкранном режиме">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/>
+                <div class="slider-controls-bar" aria-label="Управление слайдером результатов">
+                  <button class="slider-nav-btn" type="button" id="slider-prev" aria-label="Предыдущее фото до и после">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m15 18-6-6 6-6"/>
                     </svg>
-                    <span>Крупнее</span>
+                  </button>
+                  <div class="slider-dots" id="slider-dots" role="tablist" aria-label="Выбор фотографии результата"></div>
+                  <button class="slider-nav-btn" type="button" id="slider-next" aria-label="Следующее фото до и после">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m9 18 6-6-6-6"/>
+                    </svg>
                   </button>
                 </div>
-              </div>
-
-              <div class="slider-controls-bar" aria-label="Управление слайдером результатов">
-                <button class="slider-nav-btn" type="button" id="slider-prev" aria-label="Предыдущее фото до и после">
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="m15 18-6-6 6-6"/>
-                  </svg>
-                </button>
-                <div class="slider-dots" id="slider-dots" role="tablist" aria-label="Выбор фотографии результата"></div>
-                <button class="slider-nav-btn" type="button" id="slider-next" aria-label="Следующее фото до и после">
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="m9 18 6-6-6-6"/>
-                  </svg>
-                </button>
               </div>
             </div>
           </div>
@@ -311,11 +320,13 @@
              SECTION 3: ДИАГНОСТИКА (Enriched Bento + Densitometry Photo)
              ========================================================= -->
         <section class="band" id="diagnostics" aria-labelledby="diagnostics-heading">
-          <div class="section-head">
-            <h2 class="section-title" id="diagnostics-heading">Диагностика</h2>
-            <span class="section-tag section-tag--teal">Оборудование</span>
+          <div class="section-header-group">
+            <div class="section-head">
+              <h2 class="section-title" id="diagnostics-heading">Диагностика</h2>
+              <span class="section-tag section-tag--teal">Оборудование</span>
+            </div>
+            <p class="section-subtitle">Обследования костной ткани, суставов и внутренних органов в одном здании</p>
           </div>
-          <p class="section-subtitle">Обследования костной ткани, суставов и внутренних органов в одном здании</p>
 
           <div class="diag-bento">
             <article class="diag-hero">
@@ -364,9 +375,11 @@
              SECTION 4: АДРЕС И ГРАФИК РАБОТЫ
              ========================================================= -->
         <section class="band" id="contacts" aria-labelledby="contacts-heading">
-          <div class="section-head">
-            <h2 class="section-title" id="contacts-heading">Адрес и график</h2>
-            <span class="section-tag">Махачкала</span>
+          <div class="section-header-group">
+            <div class="section-head">
+              <h2 class="section-title" id="contacts-heading">Адрес и график</h2>
+              <span class="section-tag">Махачкала</span>
+            </div>
           </div>
 
           <div class="contacts-bento">
