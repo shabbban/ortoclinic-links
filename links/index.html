@@ -22,7 +22,7 @@
 <body>
   <div class="app-shell">
     <header class="app-topbar">
-      <a class="brand-link" href="https://ortoclinic-05.ru/" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт ОртоКлиник">
+      <a class="brand-link" href="#home" aria-label="ОртоКлиник — к началу страницы">
         <img class="brand-logo" src="../assets/img/logo.webp" alt="ОртоКлиник" width="640" height="321">
       </a>
       <div class="status-pill" id="clinic-status" role="status" aria-live="polite">
@@ -108,24 +108,23 @@
                   </span>
                 </a>
 
-                <a class="channel-tile channel-tile--wide" href="https://ortoclinic-05.ru/" target="_blank" rel="noopener noreferrer" aria-label="Официальный сайт ortoclinic-05.ru">
-                  <span class="channel-left">
-                    <span class="channel-badge" aria-hidden="true">
-                      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>
-                      </svg>
+                <div class="channel-tile-group">
+                  <div class="channel-tile channel-tile--wide channel-tile--disabled" aria-disabled="true">
+                    <span class="channel-left">
+                      <span class="channel-badge channel-badge--disabled" aria-hidden="true">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>
+                        </svg>
+                      </span>
+                      <span class="channel-copy">
+                        <span class="channel-name">Наш сайт</span>
+                        <span class="channel-handle">ortoclinic-05.ru</span>
+                      </span>
                     </span>
-                    <span class="channel-copy">
-                      <span class="channel-name">Наш сайт</span>
-                      <span class="channel-handle">ortoclinic-05.ru</span>
-                    </span>
-                  </span>
-                  <span class="channel-arrow" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
-                    </svg>
-                  </span>
-                </a>
+                    <span class="channel-status-chip">Обновляется</span>
+                  </div>
+                  <p class="channel-disabled-note">Наш основной сайт временно не работает — мы его обновляем и делаем лучше</p>
+                </div>
               </div>
 
               <div class="desktop-info-card">
@@ -155,51 +154,180 @@
         </section>
 
         <!-- =========================================================
-             PLASTIC SURGEONS (Circular portraits + Future Slot)
+             OUR DOCTORS (All 13 specialists + category filter)
              ========================================================= -->
-        <section class="band" aria-labelledby="doctors-heading">
+        <section class="band" id="doctors" aria-labelledby="doctors-heading">
           <div class="section-header-group">
             <div class="section-head">
-              <h2 class="section-title" id="doctors-heading">Пластические хирурги</h2>
-              <span class="section-tag">Команда</span>
+              <h2 class="section-title" id="doctors-heading">Наши врачи</h2>
+              <span class="section-tag">13 специалистов</span>
             </div>
+            <p class="section-subtitle">Пластические хирурги и профильные врачи медицинского центра</p>
           </div>
 
-          <div class="doctors-grid">
-            <article class="doctor-card">
+          <div class="doctors-filters" role="tablist" aria-label="Фильтр врачей по профилю">
+            <button class="filter-pill is-active" type="button" data-filter="all" role="tab" aria-selected="true">
+              <span>Все</span>
+              <span class="filter-count">13</span>
+            </button>
+            <button class="filter-pill" type="button" data-filter="plastika" role="tab" aria-selected="false">
+              <span>Пластика</span>
+              <span class="filter-count">8</span>
+            </button>
+            <button class="filter-pill" type="button" data-filter="specialists" role="tab" aria-selected="false">
+              <span>Профильные</span>
+              <span class="filter-count">5</span>
+            </button>
+          </div>
+
+          <div class="doctors-grid" id="doctors-grid">
+            <article class="doctor-card" data-category="specialists">
               <div class="doctor-avatar-wrap">
-                <img class="doctor-avatar" src="../assets/img/doctors/doctor-1.webp" alt="Пластический хирург ОртоКлиник" width="480" height="480" loading="lazy">
+                <img class="doctor-avatar" src="../assets/img/doctors/musalaev.webp" alt="Мусалаев Руслан Ибрагимгаджиевич" width="440" height="440" loading="lazy">
               </div>
               <div class="doctor-body">
-                <span class="doctor-role">Пластический хирург</span>
-                <h3 class="doctor-name">Мурад Гаджиев</h3>
-                <p class="doctor-note">Консультации и эстетическая хирургия</p>
+                <span class="doctor-role doctor-role--indigo">Главврач клиники</span>
+                <h3 class="doctor-name">Мусалаев Руслан Ибрагимгаджиевич</h3>
+                <p class="doctor-note">Врач-уролог высшей квалификационной категории, со стажем 12 лет</p>
               </div>
             </article>
 
-            <article class="doctor-card">
+            <article class="doctor-card" data-category="plastika">
               <div class="doctor-avatar-wrap">
-                <img class="doctor-avatar" src="../assets/img/doctors/doctor-2.webp" alt="Пластический хирург ОртоКлиник" width="480" height="480" loading="lazy">
+                <img class="doctor-avatar" src="../assets/img/doctors/abdulmazhidova.webp" alt="Абдулмажидова Авиценна Саидбеговна" width="440" height="440" loading="lazy">
               </div>
               <div class="doctor-body">
-                <span class="doctor-role">Пластический хирург</span>
-                <h3 class="doctor-name">Амина Магомедова</h3>
-                <p class="doctor-note">Консультативный приём и эстетическая хирургия</p>
+                <span class="doctor-role">Пластика</span>
+                <h3 class="doctor-name">Абдулмажидова Авиценна Саидбеговна</h3>
+                <p class="doctor-note">Пластический хирург</p>
               </div>
             </article>
 
-            <div class="doctor-card doctor-card--placeholder">
-              <span class="doctor-placeholder-circle" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12h14"/><path d="M12 5v14"/>
-                </svg>
-              </span>
-              <div class="doctor-body">
-                <span class="doctor-role doctor-role--indigo">Скоро</span>
-                <h3 class="doctor-name">Новые специалисты</h3>
-                <p class="doctor-note">Раздел дополняется — здесь появятся фото и профили других врачей</p>
+            <article class="doctor-card" data-category="plastika">
+              <div class="doctor-avatar-wrap">
+                <img class="doctor-avatar" src="../assets/img/doctors/aslanbekova.webp" alt="Асланбекова Зарина Асланжиевна" width="440" height="440" loading="lazy">
               </div>
-            </div>
+              <div class="doctor-body">
+                <span class="doctor-role">Пластика</span>
+                <h3 class="doctor-name">Асланбекова Зарина Асланжиевна</h3>
+                <p class="doctor-note">Пластический хирург, акушер-гинеколог высшей квалификационной категории</p>
+              </div>
+            </article>
+
+            <article class="doctor-card" data-category="plastika">
+              <div class="doctor-avatar-wrap">
+                <img class="doctor-avatar" src="../assets/img/doctors/shakhshaeva.webp" alt="Шахшаева Зайнаб Габибовна" width="440" height="440" loading="lazy">
+              </div>
+              <div class="doctor-body">
+                <span class="doctor-role">Пластика</span>
+                <h3 class="doctor-name">Шахшаева Зайнаб Габибовна</h3>
+                <p class="doctor-note">Врач пластический хирург</p>
+              </div>
+            </article>
+
+            <article class="doctor-card" data-category="specialists">
+              <div class="doctor-avatar-wrap">
+                <img class="doctor-avatar" src="../assets/img/doctors/abdulpatakhova.webp" alt="Абдулпатахова Эльмира Джамалудиновна" width="440" height="440" loading="lazy">
+              </div>
+              <div class="doctor-body">
+                <span class="doctor-role doctor-role--indigo">Стаж 35+ лет</span>
+                <h3 class="doctor-name">Абдулпатахова Эльмира Джамалудиновна</h3>
+                <p class="doctor-note">Стаж работы более 35 лет</p>
+              </div>
+            </article>
+
+            <article class="doctor-card" data-category="specialists">
+              <div class="doctor-avatar-wrap">
+                <img class="doctor-avatar" src="../assets/img/doctors/budaev.webp" alt="Будаев Джалал Шарабутдинович" width="440" height="440" loading="lazy">
+              </div>
+              <div class="doctor-body">
+                <span class="doctor-role doctor-role--indigo">Ортопедия</span>
+                <h3 class="doctor-name">Будаев Джалал Шарабутдинович</h3>
+                <p class="doctor-note">Врач-ортопед-травматолог. Заслуженный врач РД, 36 лет профессионального стажа</p>
+              </div>
+            </article>
+
+            <article class="doctor-card" data-category="plastika">
+              <div class="doctor-avatar-wrap">
+                <img class="doctor-avatar" src="../assets/img/doctors/aliev.webp" alt="Алиев Али Исаевич" width="440" height="440" loading="lazy">
+              </div>
+              <div class="doctor-body">
+                <span class="doctor-role">Пластика</span>
+                <h3 class="doctor-name">Алиев Али Исаевич</h3>
+                <p class="doctor-note">Пластический хирург, хирург общей практики, г. Москва</p>
+              </div>
+            </article>
+
+            <article class="doctor-card" data-category="specialists">
+              <div class="doctor-avatar-wrap">
+                <img class="doctor-avatar" src="../assets/img/doctors/amirilaewa.webp" alt="Амирилаева Зайнаб Ахмедпашаевна" width="440" height="440" loading="lazy">
+              </div>
+              <div class="doctor-body">
+                <span class="doctor-role doctor-role--indigo">Хирургия</span>
+                <h3 class="doctor-name">Амирилаева Зайнаб Ахмедпашаевна</h3>
+                <p class="doctor-note">Врач-хирург</p>
+              </div>
+            </article>
+
+            <article class="doctor-card" data-category="plastika">
+              <div class="doctor-avatar-wrap">
+                <img class="doctor-avatar" src="../assets/img/doctors/ismailova.webp" alt="Исмаилова Диана Шехмагомедовна" width="440" height="440" loading="lazy">
+              </div>
+              <div class="doctor-body">
+                <span class="doctor-role">Пластика</span>
+                <h3 class="doctor-name">Исмаилова Диана Шехмагомедовна</h3>
+                <p class="doctor-note">Врач пластический хирург</p>
+              </div>
+            </article>
+
+            <article class="doctor-card" data-category="plastika">
+              <div class="doctor-avatar-wrap">
+                <img class="doctor-avatar" src="../assets/img/doctors/salikhov.webp" alt="Салихов Муслим Абдурашидович" width="440" height="440" loading="lazy">
+              </div>
+              <div class="doctor-body">
+                <span class="doctor-role">Пластика</span>
+                <h3 class="doctor-name">Салихов Муслим Абдурашидович</h3>
+                <p class="doctor-note">Абдоминальный хирург, пластический хирург</p>
+              </div>
+            </article>
+
+            <article class="doctor-card" data-category="plastika">
+              <div class="doctor-avatar-wrap">
+                <img class="doctor-avatar" src="../assets/img/doctors/abdullaev.webp" alt="Абдуллаев Шамиль Русланович" width="440" height="440" loading="lazy">
+              </div>
+              <div class="doctor-body">
+                <span class="doctor-role">Пластика</span>
+                <h3 class="doctor-name">Абдуллаев Шамиль Русланович</h3>
+                <p class="doctor-note">Врач пластический хирург, челюстно-лицевой хирург</p>
+              </div>
+            </article>
+
+            <article class="doctor-card" data-category="plastika">
+              <div class="doctor-avatar-wrap">
+                <img class="doctor-avatar" src="../assets/img/doctors/magomedova.webp" alt="Магомедова Мадина Магомедовна" width="440" height="440" loading="lazy">
+              </div>
+              <div class="doctor-body">
+                <span class="doctor-role">Пластика</span>
+                <h3 class="doctor-name">Магомедова Мадина Магомедовна</h3>
+                <p class="doctor-note">Пластический хирург, лор-хирург</p>
+              </div>
+            </article>
+
+            <article class="doctor-card doctor-card--featured" data-category="specialists">
+              <div class="doctor-avatar-wrap">
+                <img class="doctor-avatar" src="../assets/img/doctors/arabova.webp" alt="Арабова Марина Михайловна" width="440" height="440" loading="lazy">
+              </div>
+              <div class="doctor-body">
+                <div>
+                  <span class="doctor-role doctor-role--indigo">Акушер-гинеколог</span>
+                  <h3 class="doctor-name" style="margin-top: 5px;">Арабова Марина Михайловна</h3>
+                  <p class="doctor-note">Врач акушер-гинеколог · Выпускница АГМА (2009), опыт с 2009 г.</p>
+                </div>
+                <button class="doctor-more-btn" type="button" id="open-arabova-btn" aria-haspopup="dialog" aria-controls="doctor-modal">
+                  Подробнее →
+                </button>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -467,7 +595,7 @@
          AIRY LIGHT FOOTER
          ========================================================= -->
     <footer class="site-footer">
-      <a href="https://ortoclinic-05.ru/" target="_blank" rel="noopener noreferrer" aria-label="Сайт ОртоКлиник">
+      <a href="#home" aria-label="ОртоКлиник — наверх">
         <img class="footer-logo" src="../assets/img/logo.webp" alt="ОртоКлиник" width="640" height="321" loading="lazy">
       </a>
 
@@ -535,6 +663,55 @@
       <span class="dock-label">Адрес</span>
     </a>
   </nav>
+
+  <!-- =========================================================
+       DOCTOR BIO MODAL SHEET (Арабова М. М.)
+       ========================================================= -->
+  <div class="doc-modal" id="doctor-modal" role="dialog" aria-modal="true" aria-labelledby="doc-modal-title">
+    <article class="doc-modal-card">
+      <button class="doc-modal-close" type="button" id="doc-modal-close" aria-label="Закрыть информацию о враче">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+      </button>
+
+      <div class="doc-modal-head">
+        <img class="doc-modal-avatar" src="../assets/img/doctors/arabova.webp" alt="Арабова Марина Михайловна" width="440" height="440" loading="lazy">
+        <div>
+          <span class="doctor-role doctor-role--indigo">Акушер-гинеколог</span>
+          <h3 class="doc-modal-name" id="doc-modal-title">Арабова Марина Михайловна</h3>
+          <p class="doc-modal-spec">Врач акушер-гинеколог</p>
+        </div>
+      </div>
+
+      <div class="doc-timeline" aria-label="Образование и опыт работы">
+        <div class="doc-timeline-item">
+          <span class="doc-timeline-year">2009</span>
+          <span class="doc-timeline-text">Окончила Астраханскую государственную медицинскую академию; с 2009 г. — интернатура на базе Ахшарумовского роддома</span>
+        </div>
+        <div class="doc-timeline-item">
+          <span class="doc-timeline-year">2010–2020</span>
+          <span class="doc-timeline-text">Врач-гинеколог, Городская клиническая больница № 3 (экстренный стационар)</span>
+        </div>
+        <div class="doc-timeline-item">
+          <span class="doc-timeline-year">2020–2021</span>
+          <span class="doc-timeline-text">Врач в клинике Meoclinic, Берлин (Германия)</span>
+        </div>
+        <div class="doc-timeline-item">
+          <span class="doc-timeline-year">2021–2022</span>
+          <span class="doc-timeline-text">Москва, ковидный госпиталь</span>
+        </div>
+        <div class="doc-timeline-item">
+          <span class="doc-timeline-year">2022</span>
+          <span class="doc-timeline-text">Клиника «Здоровье»</span>
+        </div>
+        <div class="doc-timeline-item">
+          <span class="doc-timeline-year">2023</span>
+          <span class="doc-timeline-text">Клиника «Медикал Парк»</span>
+        </div>
+      </div>
+    </article>
+  </div>
 
   <!-- =========================================================
        FULLSCREEN PHOTO VIEWER (Lightbox)

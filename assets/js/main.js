@@ -477,8 +477,56 @@
     }
   }
 
+  function initDoctorsControls() {
+    const filterButtons = Array.from(document.querySelectorAll(".filter-pill[data-filter]"));
+    const doctorCards = Array.from(document.querySelectorAll("#doctors-grid .doctor-card"));
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+
+        doctorCards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("is-hidden", !match);
+        });
+      });
+    });
+
+    const openBtn = document.getElementById("open-arabova-btn");
+    const modal = document.getElementById("doctor-modal");
+    const closeBtn = document.getElementById("doc-modal-close");
+    if (!openBtn || !modal) return;
+
+    function openModal() {
+      modal.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+
+    openBtn.addEventListener("click", openModal);
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("is-open")) {
+        closeModal();
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initClinicStatus();
+    initDoctorsControls();
     initSliderAndLightbox();
     initCopyAddress();
     initYandexMapFallback();
