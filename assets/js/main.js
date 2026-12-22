@@ -478,24 +478,62 @@
   }
 
   function initDoctorsControls() {
+    const INITIAL_LIMIT = 4;
+    const sectionEl = document.getElementById("doctors");
     const filterButtons = Array.from(document.querySelectorAll(".filter-pill[data-filter]"));
     const doctorCards = Array.from(document.querySelectorAll("#doctors-grid .doctor-card"));
+    const toggleBtn = document.getElementById("doctors-toggle-btn");
+    const toggleLabel = document.getElementById("doctors-toggle-label");
+
+    let activeFilter = "all";
+    let isExpanded = false;
+
+    function renderDoctors() {
+      const matching = doctorCards.filter(
+        (card) => activeFilter === "all" || card.dataset.category === activeFilter
+      );
+      const limit = isExpanded ? matching.length : INITIAL_LIMIT;
+      const visibleSet = new Set(matching.slice(0, limit));
+
+      doctorCards.forEach((card) => {
+        card.classList.toggle("is-hidden", !visibleSet.has(card));
+      });
+
+      if (toggleBtn && toggleLabel) {
+        const hasMore = matching.length > INITIAL_LIMIT;
+        toggleBtn.classList.toggle("is-hidden", !hasMore);
+        toggleBtn.setAttribute("aria-expanded", isExpanded ? "true" : "false");
+        toggleLabel.textContent = isExpanded
+          ? "Свернуть список ↑"
+          : `Посмотреть всех (${matching.length})`;
+      }
+    }
 
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const filter = btn.dataset.filter;
+        activeFilter = btn.dataset.filter;
+        isExpanded = false;
         filterButtons.forEach((b) => {
           const active = b === btn;
           b.classList.toggle("is-active", active);
           b.setAttribute("aria-selected", active ? "true" : "false");
         });
-
-        doctorCards.forEach((card) => {
-          const match = filter === "all" || card.dataset.category === filter;
-          card.classList.toggle("is-hidden", !match);
-        });
+        renderDoctors();
       });
     });
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        const collapsing = isExpanded;
+        isExpanded = !isExpanded;
+        renderDoctors();
+        if (collapsing && sectionEl && sectionEl.getBoundingClientRect().top < 0) {
+          sectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
+
+    renderDoctors();
 
     const openBtn = document.getElementById("open-arabova-btn");
     const modal = document.getElementById("doctor-modal");

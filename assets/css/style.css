@@ -647,18 +647,18 @@ button {
 }
 
 .doctors-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
 }
 
 .doctor-card {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  text-align: center;
-  gap: 10px;
-  padding: 15px 10px;
+  text-align: left;
+  gap: 14px;
+  padding: 15px 16px;
   border-radius: var(--radius-lg);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -671,8 +671,8 @@ button {
 }
 
 .doctor-avatar-wrap {
-  width: 74px;
-  height: 74px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
   padding: 3px;
   background: linear-gradient(135deg, rgba(17, 157, 170, 0.35), rgba(80, 85, 145, 0.3));
@@ -693,10 +693,9 @@ button {
 .doctor-body {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 5px;
+  align-items: flex-start;
+  gap: 4px;
   min-width: 0;
-  width: 100%;
   flex: 1;
 }
 
@@ -718,7 +717,7 @@ button {
 
 .doctor-name {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 15.5px;
   font-weight: 700;
   line-height: 1.24;
   letter-spacing: -0.015em;
@@ -728,28 +727,10 @@ button {
 
 .doctor-note {
   margin: 0;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-secondary);
   line-height: 1.38;
   overflow-wrap: break-word;
-}
-
-.doctor-card--featured {
-  grid-column: 1 / -1;
-  flex-direction: row;
-  align-items: center;
-  text-align: left;
-  gap: 14px;
-  padding: 16px;
-}
-
-.doctor-card--featured .doctor-body {
-  align-items: flex-start;
-  gap: 4px;
-}
-
-.doctor-card--featured .doctor-name {
-  font-size: 15px;
 }
 
 .doctor-more-btn {
@@ -758,10 +739,10 @@ button {
   justify-content: center;
   gap: 5px;
   margin-top: 6px;
-  min-height: 38px;
-  padding: 7px 14px;
+  min-height: 36px;
+  padding: 6px 14px;
   border-radius: var(--radius-pill);
-  border: 1.5px solid rgba(80, 85, 145, 0.28);
+  border: 1.5px solid rgba(80, 85, 145, 0.25);
   background: var(--indigo-soft);
   color: var(--indigo-dark);
   font-size: 12.5px;
@@ -775,6 +756,37 @@ button {
 
 .doctor-more-btn:active {
   transform: scale(0.97);
+}
+
+.doctors-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--indigo-dark);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: var(--shadow-card);
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+
+.doctors-toggle-btn:hover {
+  background: var(--indigo-soft);
+  border-color: rgba(80, 85, 145, 0.3);
+}
+
+.doctors-toggle-btn:active {
+  transform: scale(0.985);
+}
+
+.doctors-toggle-btn.is-hidden {
+  display: none;
 }
 
 /* =========================================================
@@ -1999,21 +2011,16 @@ button {
 
   .doctors-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
 
   .doctor-card {
-    padding: 18px 14px;
-  }
-
-  .doctor-name {
-    font-size: 14.5px;
+    padding: 16px 18px;
   }
 
   .doctor-card--featured {
-    padding: 18px 20px;
-    justify-content: space-between;
+    grid-column: 1 / -1;
   }
 
   .doctor-card--featured .doctor-body {
